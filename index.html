@@ -1,0 +1,1210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Asterra Supply</title>
+<meta name="theme-color" content="#133628" />
+<style>
+:root{
+  --bg:#f4f7f6;
+  --surface:#ffffff;
+  --surface-2:#f8fbf9;
+  --line:#e3ece8;
+  --text:#14221c;
+  --muted:#6b7b74;
+  --green:#1f7a4d;
+  --green-2:#e7f6ee;
+  --green-3:#115235;
+  --gold:#d8a44c;
+  --gold-2:#fff3dd;
+  --red:#bf5c41;
+  --red-2:#fff0eb;
+  --blue:#2f6fab;
+  --blue-2:#eaf3ff;
+  --shadow:0 18px 40px rgba(16,24,20,.08);
+  --radius-xl:28px;
+  --radius-lg:22px;
+  --radius-md:16px;
+  --radius-sm:12px;
+  --nav-h:82px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(31,122,77,.08), transparent 26%),
+    radial-gradient(circle at bottom right, rgba(216,164,76,.12), transparent 28%),
+    linear-gradient(180deg,#f8fbfa 0%,#f3f7f5 100%);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font:inherit}
+#app{min-height:100%;display:flex;align-items:center;justify-content:center;padding:18px}
+.phone{
+  width:min(100%,430px);
+  min-height:min(920px,calc(100vh - 36px));
+  background:rgba(255,255,255,.9);
+  border-radius:36px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.88);
+  box-shadow:0 28px 88px rgba(15,23,42,.16), inset 0 1px 0 rgba(255,255,255,.85);
+  position:relative;
+}
+.phone::before{
+  content:"";
+  position:absolute;
+  top:10px;left:50%;transform:translateX(-50%);
+  width:116px;height:28px;border-radius:20px;
+  background:#0f172a;opacity:.07;z-index:4;
+}
+.screen{min-height:min(920px,calc(100vh - 36px));display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(248,251,249,.98))}
+.header{
+  position:sticky;top:0;z-index:5;
+  padding:18px 18px 12px;
+  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.82));
+  backdrop-filter:blur(16px);
+}
+.row{display:flex;align-items:center;gap:12px}
+.space{justify-content:space-between}
+.logo-wrap{display:flex;align-items:center;gap:12px;cursor:pointer}
+.logo-wrap:active{transform:translateY(1px)}
+.logo{
+  width:58px;height:40px;border-radius:0;
+  background:none;
+  box-shadow:none;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.logo img{width:100%;height:100%;object-fit:contain;display:block}
+.brand-title{font-size:18px;line-height:1.05;font-weight:900;letter-spacing:-.03em}
+.brand-sub{margin-top:4px;color:var(--muted);font-size:12px;font-weight:700}
+.icon-btn{
+  width:40px;height:40px;border:none;border-radius:14px;
+  background:#fff;box-shadow:0 8px 18px rgba(15,23,42,.06);
+  border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;color:#31453c
+}
+.icon-btn.small{width:34px;height:34px;border-radius:12px}
+.lang-toggle{display:flex;gap:4px;background:#f4f7f5;padding:4px;border-radius:14px;border:1px solid var(--line)}
+.lang-toggle button{border:none;background:transparent;border-radius:10px;padding:7px 10px;font-size:12px;font-weight:800;color:#6b7b74;cursor:pointer}
+.lang-toggle button.active{background:#fff;color:#15231c;box-shadow:0 4px 12px rgba(15,23,42,.06)}
+.toolbar{display:flex;gap:8px;align-items:center;margin-top:14px}
+.search{
+  flex:1;display:flex;align-items:center;gap:10px;
+  background:var(--surface-2);border:1px solid var(--line);
+  padding:12px 14px;border-radius:16px;color:var(--muted)
+}
+.search input{border:none;background:transparent;outline:none;width:100%;color:var(--text)}
+.search input::placeholder{color:#8a9992}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 12px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);
+  font-size:12px;font-weight:800;color:#31453c
+}
+.pill.green{background:var(--green-2);border-color:transparent;color:var(--green-3)}
+.pill.gold{background:var(--gold-2);border-color:transparent;color:#7a5608}
+.pill-group{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.content{padding:8px 18px calc(var(--nav-h) + 28px);display:flex;flex-direction:column;gap:16px}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:12px}
+.section-title h3{margin:0;font-size:20px;font-weight:900;letter-spacing:-.03em}
+.section-title span{color:var(--muted);font-size:12px;font-weight:800}
+
+.repeat-card{
+  background:linear-gradient(135deg,#143626,#1d7047 66%,#23905a);
+  color:#fff;border-radius:30px;padding:18px;box-shadow:0 22px 42px rgba(31,122,77,.22)
+}
+.repeat-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.repeat-title{font-size:26px;line-height:1.02;font-weight:900;letter-spacing:-.05em;max-width:220px}
+.repeat-sub{margin-top:10px;font-size:13px;color:rgba(255,255,255,.84);line-height:1.55}
+.repeat-meta{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);
+  border-radius:20px;padding:12px 14px;min-width:120px
+}
+.repeat-meta .k{font-size:11px;font-weight:800;color:rgba(255,255,255,.72);text-transform:uppercase;letter-spacing:.06em}
+.repeat-meta .v{margin-top:6px;font-size:22px;font-weight:900;letter-spacing:-.04em}
+.repeat-items{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.repeat-line{
+  background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.14);
+  border-radius:18px;padding:12px 12px 10px
+}
+.repeat-line .n{font-size:12px;font-weight:800;line-height:1.35}
+.repeat-line .m{margin-top:6px;font-size:11px;color:rgba(255,255,255,.78)}
+.repeat-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.hero-btn{
+  border:none;border-radius:16px;padding:12px 14px;font-size:13px;font-weight:900;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px
+}
+.hero-btn.primary{background:#fff;color:var(--green-3);box-shadow:0 10px 22px rgba(15,23,42,.14)}
+.hero-btn.secondary{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);color:#fff}
+
+.offer-hero{
+  background:linear-gradient(135deg,#fff7e8,#fff0cf);
+  border-radius:28px;padding:18px;border:1px solid #f7e4b7;box-shadow:var(--shadow);position:relative;overflow:hidden;cursor:pointer
+}
+.offer-hero::after{
+  content:"";position:absolute;right:-12px;bottom:-24px;width:140px;height:140px;border-radius:50%;
+  background:radial-gradient(circle, rgba(216,164,76,.22), transparent 64%)
+}
+.offer-hero-top{display:flex;justify-content:space-between;gap:14px}
+.offer-hero h2{margin:0;font-size:28px;line-height:1;font-weight:900;letter-spacing:-.05em;color:#6f4b09}
+.offer-hero p{margin:10px 0 0;max-width:220px;font-size:13px;line-height:1.6;color:#7b6842;font-weight:700}
+.offer-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.offer-visual{
+  width:118px;height:118px;border-radius:24px;background:#fff8eb;border:1px solid #f7e4b7;
+  display:grid;place-items:center;font-size:52px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)
+}
+.offer-strip{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.offer-mini,.spotlight{
+  background:#fff;border:1px solid var(--line);border-radius:24px;padding:14px;box-shadow:var(--shadow)
+}
+.offer-mini{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;cursor:pointer}
+.offer-thumb{
+  width:72px;height:72px;border-radius:20px;background:linear-gradient(135deg,#eff7f1,#dff3e7);
+  display:grid;place-items:center;font-size:34px
+}
+.offer-mini h4,.spotlight h4{margin:0;font-size:15px;line-height:1.25;font-weight:900;letter-spacing:-.03em}
+.offer-mini p,.spotlight p{margin:6px 0 0;font-size:12px;line-height:1.55;color:var(--muted)}
+.offer-mini .mini{margin-top:8px;font-size:11px;font-weight:900;color:var(--green-3)}
+
+.catalog-layout{display:grid;grid-template-columns:80px minmax(0,1fr);gap:12px;align-items:start}
+.category-rail{
+  display:flex;flex-direction:column;gap:10px;position:sticky;top:140px;height:max-content
+}
+.rail-btn{
+  border:none;background:#fff;border:1px solid var(--line);border-radius:20px;
+  padding:12px 8px;box-shadow:0 8px 18px rgba(15,23,42,.04);cursor:pointer;text-align:center
+}
+.rail-btn.active{background:var(--green-2);border-color:transparent}
+.rail-emoji{font-size:20px;display:block}
+.rail-label{margin-top:8px;font-size:11px;font-weight:900;color:#31453c;line-height:1.25}
+
+.list{display:flex;flex-direction:column;gap:14px;min-width:0}
+.product-row{
+  background:#fff;border:1px solid var(--line);border-radius:28px;padding:14px;box-shadow:var(--shadow);overflow:hidden
+}
+.product-grid{display:grid;grid-template-columns:1fr;gap:14px;min-width:0}
+.product-visual{
+  width:100%;height:168px;border-radius:24px;background:linear-gradient(135deg,#f7faf8,#edf5f1);
+  display:grid;place-items:center;position:relative;overflow:hidden;cursor:pointer;border:1px solid #eef3ef
+}
+.product-visual::after{
+  content:"";position:absolute;right:-18px;bottom:-24px;width:108px;height:108px;border-radius:50%;
+  background:rgba(31,122,77,.08)
+}
+.product-icon{font-size:76px;filter:drop-shadow(0 14px 16px rgba(15,23,42,.08))}
+.product-name{font-size:17px;font-weight:900;line-height:1.2;letter-spacing:-.03em;cursor:pointer}
+.product-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.product-pricebox{text-align:right;flex:0 0 auto}
+.our-price{font-size:28px;font-weight:900;letter-spacing:-.05em;line-height:1}
+.market-mini{margin-top:6px;font-size:12px;font-weight:800;color:var(--muted)}
+.action-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:12px}
+.btn{
+  border:none;border-radius:16px;padding:12px 12px;font-size:13px;font-weight:900;cursor:pointer
+}
+.btn.light{background:#f4f7f5;color:#1e2d25;border:1px solid var(--line)}
+.btn.green{background:linear-gradient(135deg,var(--green),var(--green-3));color:#fff;box-shadow:0 10px 20px rgba(31,122,77,.18)}
+.stepper{
+  display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);
+  background:#fff;border-radius:16px;padding:6px;min-width:124px
+}
+.stepper button{
+  width:34px;height:34px;border:none;border-radius:12px;background:#f4f7f5;font-size:18px;font-weight:900;cursor:pointer;color:#1d2c24
+}
+.stepper .qty{font-size:14px;font-weight:900;min-width:40px;text-align:center}
+.stepper .unit{display:block;font-size:10px;font-weight:800;color:var(--muted)}
+
+.order-card,.summary-card,.analytics-card,.metric-card,.metric-card-lg{
+  background:#fff;border:1px solid var(--line);border-radius:26px;padding:16px;box-shadow:var(--shadow)
+}
+.order-list{display:flex;flex-direction:column;gap:10px}
+.order-line{
+  display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;
+  border:1px solid #eef3ef;background:#fbfcfb;border-radius:18px;padding:10px
+}
+.order-thumb{
+  width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,#f7faf8,#edf5f1);
+  display:grid;place-items:center;font-size:28px
+}
+.order-name{font-size:14px;font-weight:900;line-height:1.25}
+.order-sub{margin-top:5px;font-size:12px;color:var(--muted)}
+.status{display:inline-flex;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:900}
+.status.pending{background:#fff5df;color:#846008}
+.status.processing{background:#e9f3ff;color:#25588a}
+.status.delivered{background:#e7f6ee;color:#115235}
+.summary-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;color:#31453c;font-size:14px}
+.summary-row strong{font-size:16px}
+.divider{height:1px;background:var(--line);margin:4px 0}
+.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto;padding:10px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);
+  font-size:12px;font-weight:900;color:#31453c;cursor:pointer
+}
+.tab.active{background:var(--green-2);border-color:transparent;color:var(--green-3)}
+
+.chart{
+  height:150px;border-radius:20px;background:linear-gradient(180deg,#f8fbfa,#f3f7f5);
+  padding:12px;border:1px solid #eef2f0
+}
+.chart svg{width:100%;height:100%}
+.insight{
+  margin-top:12px;background:#f6fbf8;border:1px solid #dbeee2;border-radius:18px;padding:12px;
+  color:#224737;font-size:13px;line-height:1.6
+}
+.insight b{color:#0f6d45}
+
+.metric-stack{display:flex;flex-direction:column;gap:12px}
+.metric-card-lg{
+  background:linear-gradient(135deg,#143626,#1d7047 66%,#23905a);border:none;color:#fff
+}
+.metric-card .label,.metric-card-lg .label{font-size:12px;font-weight:900}
+.metric-card .label{color:var(--muted)}
+.metric-card-lg .label{color:rgba(255,255,255,.8)}
+.metric-card .value,.metric-card-lg .value{margin-top:8px;font-size:30px;font-weight:900;letter-spacing:-.05em}
+.metric-card .meta,.metric-card-lg .meta{margin-top:10px;font-size:12px;line-height:1.55}
+.metric-card .meta{color:var(--muted)}
+.metric-card-lg .meta{color:rgba(255,255,255,.82)}
+.metric-mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.mini-kpi{
+  border-radius:18px;padding:12px
+}
+.metric-card-lg .mini-kpi{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12)
+}
+.metric-card .mini-kpi{background:#f5f8f6;border:1px solid #edf3ef}
+.mini-kpi .k{font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.metric-card-lg .mini-kpi .k{color:rgba(255,255,255,.72)}
+.metric-card .mini-kpi .k{color:#809188}
+.mini-kpi .v{margin-top:7px;font-size:18px;font-weight:900;letter-spacing:-.04em}
+.metric-cards-row{display:grid;grid-template-columns:1fr;gap:12px}
+.metric-card{cursor:pointer}
+.metric-card:hover,.metric-card-lg:hover,.offer-mini:hover,.offer-hero:hover,.spotlight:hover,.product-row:hover{filter:brightness(.995)}
+
+.sheet-backdrop{position:absolute;inset:0;background:rgba(15,23,42,.34);z-index:20;display:none}
+.sheet-backdrop.show{display:block}
+.sheet{
+  position:absolute;left:10px;right:10px;bottom:10px;max-height:78%;overflow:auto;background:#fff;
+  border-radius:30px;padding:18px;border:1px solid var(--line);box-shadow:0 30px 60px rgba(15,23,42,.18);
+  transform:translateY(110%);transition:.25s ease;z-index:25
+}
+.sheet-backdrop.show .sheet{transform:translateY(0)}
+.sheet-handle{width:48px;height:5px;background:#dbe2de;border-radius:999px;margin:2px auto 14px}
+.sheet-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}
+.sheet-title{font-size:22px;font-weight:900;letter-spacing:-.04em}
+.sheet-sub{font-size:13px;color:var(--muted);line-height:1.55;margin-top:6px}
+.field{margin-top:12px}
+.label{display:block;margin-bottom:8px;font-size:12px;font-weight:900;color:#31453c}
+.input,.select,.textarea{
+  width:100%;border:1px solid var(--line);background:#f8fbf9;border-radius:16px;padding:13px 14px;
+  outline:none;color:var(--text)
+}
+.textarea{min-height:94px;resize:vertical}
+.upload{
+  display:flex;align-items:center;justify-content:center;border:1.5px dashed #cdd8d3;background:#f8fbf9;
+  border-radius:18px;padding:18px;text-align:center;color:#64756e;font-size:13px;line-height:1.6
+}
+.upload small{display:block;color:#0f6d45;font-weight:900;margin-top:4px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.notice{
+  background:#fff8eb;border:1px solid #f7e4b7;color:#7a5608;border-radius:18px;padding:12px;font-size:13px;line-height:1.6;margin-top:12px
+}
+.info-strip{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.info-strip .tag{display:inline-flex;padding:6px 10px;border-radius:999px;background:#f6f9f7;color:#31453c;font-size:11px;font-weight:900}
+.info-strip .tag.green{background:var(--green-2);color:var(--green-3)}
+.info-strip .tag.gold{background:var(--gold-2);color:#7a5608}
+.footer-space{height:10px}
+
+.bottom-nav{
+  position:absolute;left:16px;right:16px;bottom:14px;height:72px;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);
+  border:1px solid rgba(227,236,232,.95);box-shadow:0 18px 38px rgba(15,23,42,.08);border-radius:26px;padding:10px 14px;
+  display:grid;grid-template-columns:1fr 1fr 72px 1fr 1fr;align-items:center;z-index:7
+}
+.nav-btn{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:none;color:#6b7b74;cursor:pointer}
+.nav-btn .nav-icon{font-size:18px}
+.nav-btn .nav-label{font-size:11px;font-weight:900}
+.nav-btn.active{color:#14221c}
+.nav-center{
+  width:58px;height:58px;border:none;border-radius:20px;background:linear-gradient(135deg,var(--green),var(--green-3));color:#fff;
+  display:grid;place-items:center;box-shadow:0 16px 26px rgba(31,122,77,.24);font-size:20px;cursor:pointer;justify-self:center;
+  transform:translateY(-12px);position:relative
+}
+.nav-center::after{
+  content:'Orders';position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);
+  font-size:10px;font-weight:900;color:#4a5e54
+}
+html[lang="zh"] .nav-center::after{content:'订单'}
+
+.empty{
+  padding:26px;border-radius:24px;background:#fff;border:1px dashed #d4dce8;text-align:center;color:var(--muted);font-size:14px;line-height:1.7
+}
+.muted{color:var(--muted)}
+
+@media (max-width:385px){
+  .offer-strip,.repeat-items,.two-col,.metric-mini-grid{grid-template-columns:1fr}
+  .catalog-layout{grid-template-columns:74px minmax(0,1fr)}
+  .action-row{grid-template-columns:1fr 1fr}
+  .stepper{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const state = {
+  lang:'en',
+  region:'birmingham',
+  page:'home',
+  category:'all',
+  search:'',
+  unit:'case',
+  cart:{},
+  sheet:null,
+  detailProductId:null,
+  matchProductId:null,
+  metricType:null,
+  competitor:'Wing Yip',
+  competitorPrice:'',
+  competitorUnit:'case',
+  matchNote:'',
+  proofAttached:false,
+  orderFilter:'open'
+};
+
+const regions = [
+  {id:'birmingham', en:'Birmingham', zh:'伯明翰', dayEn:'Tue / Fri delivery', dayZh:'周二 / 周五配送'},
+  {id:'oxford', en:'Oxford', zh:'牛津', dayEn:'Wed delivery', dayZh:'周三配送'},
+  {id:'london', en:'London', zh:'London', dayEn:'Thu / Sat delivery', dayZh:'周四 / 周六配送'},
+  {id:'cambridge', en:'Cambridge', zh:'剑桥', dayEn:'Fri delivery', dayZh:'周五配送'}
+];
+
+const categories = [
+  {id:'all', en:'All', zh:'全部', emoji:'✨'},
+  {id:'rice', en:'Rice', zh:'米类', emoji:'🍚'},
+  {id:'flour', en:'Flour', zh:'面粉', emoji:'🌾'},
+  {id:'oil', en:'Oil', zh:'油类', emoji:'🫒'},
+  {id:'sauce', en:'Sauces', zh:'酱料', emoji:'🥣'},
+  {id:'seasoning', en:'Seasoning', zh:'调料', emoji:'🧂'},
+  {id:'canned', en:'Canned', zh:'罐头/保鲜', emoji:'🥫'},
+  {id:'dry', en:'Dry Goods', zh:'干货', emoji:'🧺'},
+  {id:'packaging', en:'Packaging', zh:'包装', emoji:'📦'}
+];
+
+const competitors = [
+  {en:'Wing Yip', zh:'荣业行 Wing Yip'},
+  {en:'Longdan', zh:'龙凤行 Longdan'},
+  {en:'SeeWoo', zh:'泗和行 SeeWoo'},
+  {en:'JJ Foodservice', zh:'JJ Foodservice'},
+  {en:'Local wholesaler', zh:'本地批发商'}
+];
+
+const products = [
+  {
+    id:'p1', category:'rice', ownBrand:true, emoji:'🍚', offer:true, moqCase:2, moqPallet:1,
+    en:{name:'Asterra Jasmine Rice', pack:'10 kg × 2 / case', pallet:'60 cases / pallet', short:'Long grain jasmine rice', badge:'Own brand', kitchen:'Stable for takeaway rice boxes'},
+    zh:{name:'Asterra 茉莉香米', pack:'10kg × 2 / 箱', pallet:'60 箱 / 托盘', short:'长粒茉莉香米', badge:'自营品牌', kitchen:'适合外卖米饭，出饭率稳定'},
+    casePrice:22.8, palletPrice:1198, marketCasePrice:25.4, marketPalletPrice:1320, creditReward:30, rebate:4.5,
+    trend:[26.4,25.9,25.8,25.3,24.8,24.5,24.2,23.9,23.2,22.8]
+  },
+  {
+    id:'p2', category:'flour', ownBrand:false, emoji:'🌾', offer:false, moqCase:1, moqPallet:1,
+    en:{name:'Golden Wheat High Gluten Flour', pack:'25 kg / sack', pallet:'40 sacks / pallet', short:'High gluten flour', badge:'Staple', kitchen:'Good for buns, noodles and dumplings'},
+    zh:{name:'Golden Wheat 高筋面粉', pack:'25kg / 袋', pallet:'40 袋 / 托盘', short:'高筋面粉', badge:'基础货', kitchen:'适合包子、面条和饺子'},
+    casePrice:18.6, palletPrice:698, marketCasePrice:20.3, marketPalletPrice:756, creditReward:18, rebate:0,
+    trend:[21.6,21.1,20.9,20.6,20.4,20.0,19.7,19.4,19.0,18.6]
+  },
+  {
+    id:'p3', category:'oil', ownBrand:true, emoji:'🫒', offer:true, moqCase:2, moqPallet:1,
+    en:{name:'Asterra Frying Oil', pack:'20 L / case', pallet:'48 cases / pallet', short:'Restaurant frying oil', badge:'Own brand', kitchen:'High volume fryer and wok kitchens'},
+    zh:{name:'Asterra 商用炸油', pack:'20L / 箱', pallet:'48 箱 / 托盘', short:'商用炸油', badge:'自营品牌', kitchen:'适合高频炸炉和炒锅后厨'},
+    casePrice:28.9, palletPrice:1288, marketCasePrice:31.2, marketPalletPrice:1398, creditReward:35, rebate:5.2,
+    trend:[33.4,32.8,32.4,31.7,31.1,30.7,30.0,29.7,29.2,28.9]
+  },
+  {
+    id:'p4', category:'sauce', ownBrand:false, emoji:'🥣', offer:false, moqCase:1, moqPallet:1,
+    en:{name:'Harbor Soy Sauce', pack:'1.9 L × 6 / case', pallet:'72 cases / pallet', short:'Restaurant soy sauce', badge:'Fast moving', kitchen:'Refill use for stir-fry and prep'},
+    zh:{name:'Harbor 商用酱油', pack:'1.9L × 6 / 箱', pallet:'72 箱 / 托盘', short:'商用酱油', badge:'高周转', kitchen:'适合炒菜、备料和补充'},
+    casePrice:17.4, palletPrice:980, marketCasePrice:18.9, marketPalletPrice:1068, creditReward:14, rebate:0,
+    trend:[19.8,19.4,19.2,18.8,18.7,18.4,18.1,17.9,17.6,17.4]
+  },
+  {
+    id:'p5', category:'sauce', ownBrand:true, emoji:'🍅', offer:true, moqCase:2, moqPallet:1,
+    en:{name:'Asterra Tomato Ketchup', pack:'4.5 kg × 4 / case', pallet:'54 cases / pallet', short:'Large pack ketchup', badge:'Own brand', kitchen:'Good for burgers, chips and snack counters'},
+    zh:{name:'Asterra 番茄酱', pack:'4.5kg × 4 / 箱', pallet:'54 箱 / 托盘', short:'大包装番茄酱', badge:'自营品牌', kitchen:'适合薯条、汉堡和小吃店'},
+    casePrice:21.6, palletPrice:1088, marketCasePrice:23.2, marketPalletPrice:1165, creditReward:28, rebate:4.2,
+    trend:[24.9,24.3,23.9,23.6,23.4,23.0,22.8,22.2,21.9,21.6]
+  },
+  {
+    id:'p6', category:'seasoning', ownBrand:true, emoji:'🧂', offer:false, moqCase:1, moqPallet:1,
+    en:{name:'Asterra MSG', pack:'1 kg × 10 / case', pallet:'80 cases / pallet', short:'Kitchen MSG', badge:'Own brand', kitchen:'Daily seasoning line for takeaway prep'},
+    zh:{name:'Asterra 味精', pack:'1kg × 10 / 箱', pallet:'80 箱 / 托盘', short:'厨房味精', badge:'自营品牌', kitchen:'适合外卖后厨日常调味'},
+    casePrice:16.2, palletPrice:996, marketCasePrice:17.5, marketPalletPrice:1064, creditReward:18, rebate:3.0,
+    trend:[18.4,18.0,17.8,17.6,17.4,17.1,16.9,16.7,16.5,16.2]
+  },
+  {
+    id:'p7', category:'canned', ownBrand:false, emoji:'🥫', offer:false, moqCase:1, moqPallet:1,
+    en:{name:'Sliced Bamboo Shoots', pack:'2.95 kg × 6 / case', pallet:'45 cases / pallet', short:'Canned bamboo shoots', badge:'Kitchen prep', kitchen:'Popular in stir-fry and curry prep'},
+    zh:{name:'竹笋片', pack:'2.95kg × 6 / 箱', pallet:'45 箱 / 托盘', short:'罐头竹笋片', badge:'后厨备料', kitchen:'适合炒菜和咖喱备料'},
+    casePrice:24.8, palletPrice:1035, marketCasePrice:26.9, marketPalletPrice:1128, creditReward:12, rebate:0,
+    trend:[28.0,27.4,27.0,26.7,26.5,26.1,25.8,25.3,25.0,24.8]
+  },
+  {
+    id:'p8', category:'canned', ownBrand:false, emoji:'🌰', offer:true, moqCase:1, moqPallet:1,
+    en:{name:'Whole Water Chestnut', pack:'567 g × 24 / case', pallet:'60 cases / pallet', short:'Water chestnut', badge:'Offer', kitchen:'Good for mixed veg, curry and festive dishes'},
+    zh:{name:'马蹄罐头', pack:'567g × 24 / 箱', pallet:'60 箱 / 托盘', short:'马蹄', badge:'特价', kitchen:'适合杂菜、咖喱和节庆菜'},
+    casePrice:19.8, palletPrice:1012, marketCasePrice:21.9, marketPalletPrice:1098, creditReward:16, rebate:0,
+    trend:[22.9,22.5,22.0,21.7,21.5,21.1,20.9,20.5,20.1,19.8]
+  },
+  {
+    id:'p9', category:'packaging', ownBrand:true, emoji:'📦', offer:true, moqCase:3, moqPallet:1,
+    en:{name:'Asterra Meal Box 750 ml', pack:'250 pcs / case', pallet:'40 cases / pallet', short:'Takeaway meal box', badge:'Own brand', kitchen:'Strong lid seal, built for delivery'},
+    zh:{name:'Asterra 750ml 餐盒', pack:'250 个 / 箱', pallet:'40 箱 / 托盘', short:'外卖餐盒', badge:'自营品牌', kitchen:'适合配送，盖合更稳'},
+    casePrice:27.2, palletPrice:998, marketCasePrice:29.4, marketPalletPrice:1086, creditReward:26, rebate:5.0,
+    trend:[31.1,30.5,30.2,29.8,29.4,28.8,28.2,27.9,27.5,27.2]
+  }
+];
+
+const repeatTemplate = [
+  {productId:'p1', unit:'case', qty:10},
+  {productId:'p3', unit:'case', qty:6},
+  {productId:'p4', unit:'case', qty:8},
+  {productId:'p6', unit:'case', qty:4},
+  {productId:'p9', unit:'case', qty:6}
+];
+
+const orderHistory = [
+  {id:'A-240318', productId:'p1', status:'Delivered', date:'18 Mar', qty:22, unit:'case', total:501.6},
+  {id:'A-240405', productId:'p3', status:'Processing', date:'05 Apr', qty:8, unit:'case', total:231.2},
+  {id:'A-240406', productId:'p9', status:'Pending', date:'06 Apr', qty:6, unit:'case', total:163.2},
+  {id:'A-240411', productId:'p7', status:'Pending', date:'11 Apr', qty:3, unit:'case', total:74.4}
+];
+
+const metricsData = {
+  savings: { total:1240, month:168, orders:42, trend:[74,88,95,102,112,128,139,151,160,168] },
+  referral: { invited:10, active:5, inactive:3, expired:2, pending:12, available:20, range:'£1,000–£2,000', trend:[1,2,2,3,3,4,4,5,5,5], rewardTrend:[2,3,4,5,6,7,8,9,10,12] },
+  ownBrand: { saved:286, credited:96, share:'41%', trend:[12,16,17,22,26,32,36,39,40,41], earnedTrend:[8,10,14,18,22,26,31,36,41,46] }
+};
+
+const TEXT = {
+  en:{
+    sub:'Kitchen supply for Chinese takeaway owners',
+    search:'Search rice, oil, soy sauce, packaging…',
+    home:'Home', catalog:'Catalog', offers:'Offers', my:'My', orders:'Orders',
+    offer:'Offer', repeat:'Repeat order', repeatTitle:'Repeat your last order',
+    repeatCopy:'Same lines, faster. Pull your usual basket back in with one tap, then just change the quantities.',
+    viewLast:'View last order', addLast:'Add last order',
+    offerTitle:'This week’s best offers',
+    offerCopy:'Own-brand staples and high-frequency lines with clearer landed cost for busy takeaway kitchens.',
+    ownBrandPromo:'Own-brand savings', ownBrandPromoCopy:'Better pricing on frying oil, rice, sauces and packaging.',
+    offerBadge:'Special offer', limited:'Limited lines',
+    categories:'Catalog', allProducts:'Daily kitchen staples',
+    unit:'Order unit', caseOrder:'Case', palletOrder:'Pallet',
+    details:'Details', negotiate:'Negotiate', market:'Market', our:'Our price', pack:'Pack', moq:'MOQ',
+    orderCenter:'Order centre', currentOrder:'Current order', openOrders:'Open orders',
+    pending:'Pending', processing:'Processing', delivered:'Delivered',
+    subtotal:'Subtotal', delivery:'Delivery', credit:'Credit', total:'Total', place:'Place order',
+    empty:'No items in the order yet. Use + to add what you need.',
+    detailTitle:'Product details', priceTrend:'Price trend', kitchenUse:'Kitchen fit', compareWith:'Compared with typical market',
+    offerNow:'Offer live', minOrder:'Minimum order', proof:'Photo proof',
+    negotiateTitle:'Submit a negotiation request', negotiateCopy:'Tell us where the lower price is coming from. Add photo proof if you have it.',
+    supplier:'Supplier', supplierPrice:'Their price', note:'Notes', upload:'Upload photo', uploadHelp:'Price label, screenshot or invoice photo',
+    creditHelp:'Approved proof can unlock extra credit', submit:'Submit', cancel:'Cancel',
+    savingsCard:'Saved on buying', savingsMonth:'Saved this month', orderCount:'Orders',
+    referralCard:'Referral rewards', invited:'Invited', active:'Active', inactive:'Inactive', expired:'Expired', monthlyCommission:'This month', pendingReward:'Pending', availableCredit:'Available',
+    referralRange:'Referral sales contributed', ownBrandCard:'Own-brand earnings', earned:'Earned', ownBrandShare:'Own-brand mix',
+    viewChart:'View chart', overview:'Overview', orderHistory:'Order history',
+    region:'Region', deliveryWindow:'Delivery window',
+    homeFocus:'Built for restaurants and takeaway kitchens',
+    offerLane:'Fast-moving staples on promotion',
+    proveEarn:'Submit proof',
+    activeRange:'range',
+    pendingOrders:'Pending orders', recentDelivered:'Recent delivered',
+    filtered:'items',
+    repeatSaved:'Estimated saving if repeated today',
+    ai:'AI insight',
+    ai1:'Your basket is leaning more toward own-brand staples this month, which is improving rebate return.',
+    ai2:'Rice and frying oil have shown the clearest price advantage versus typical market suppliers this cycle.',
+    shopNow:'Shop now',
+    goOffer:'View offers',
+    compare:'Compared with',
+    customerSavings:'Customer savings',
+    referralPrivacy:'Only totals and ranges are shown here. Individual customer order values stay private.',
+    ownBrandDetail:'Own-brand rebate and savings are shown as totals only.',
+    all:'All', of:'of'
+  },
+  zh:{
+    sub:'英国中餐外卖店与餐厅后厨供应平台',
+    search:'搜索米、油、酱油、包装…',
+    home:'首页', catalog:'产品', offers:'特价', my:'我的', orders:'订单',
+    offer:'特价', repeat:'重复下单', repeatTitle:'一键重复上次订单',
+    repeatCopy:'常买的货不用重新逛。先把上次订单拉回来，再改一点数量就可以下单。',
+    viewLast:'查看上次订单', addLast:'加入本次订单',
+    offerTitle:'本周特价',
+    offerCopy:'把真正推动下单的特价放在最前面。',
+    ownBrandPromo:'自营品牌促销', ownBrandPromoCopy:'把自营核心品类放在最前面。',
+    offerBadge:'当前特价', limited:'限时商品',
+    categories:'产品目录', allProducts:'日常高频商品',
+    unit:'下单单位', caseOrder:'箱', palletOrder:'托盘',
+    details:'详情', negotiate:'议价', market:'市场价', our:'我们的价格', pack:'规格', moq:'起订量',
+    orderCenter:'订单中心', currentOrder:'当前订单', openOrders:'进行中订单',
+    pending:'待确认', processing:'处理中', delivered:'已送达',
+    subtotal:'小计', delivery:'配送费', credit:'积分', total:'合计', place:'提交订单',
+    empty:'当前还没有商品，点 + 就能直接加到订单里。',
+    detailTitle:'商品详情', priceTrend:'价格走势', kitchenUse:'适用场景', compareWith:'对比市场常规采购',
+    offerNow:'当前特价', minOrder:'最低起订', proof:'图片证明',
+    negotiateTitle:'提交议价信息', negotiateCopy:'告诉我们你参考的是哪家供货商的价格，如果有图片可以一起上传。',
+    supplier:'参考商家', supplierPrice:'对方价格', note:'备注', upload:'上传图片', uploadHelp:'可上传价签、截图或发票照片',
+    creditHelp:'审核通过后可返还一定积分', submit:'提交', cancel:'取消',
+    savingsCard:'采购节省', savingsMonth:'本月节省', orderCount:'订单数',
+    referralCard:'推荐奖励', invited:'已邀请', active:'活跃', inactive:'不活跃', expired:'已失效', monthlyCommission:'本月佣金', pendingReward:'待确认', availableCredit:'可用',
+    referralRange:'推荐带来成交', ownBrandCard:'自营品牌收益', earned:'已获得', ownBrandShare:'自营占比',
+    viewChart:'查看走势图', overview:'概览', orderHistory:'历史订单',
+    region:'区域', deliveryWindow:'配送时间',
+    homeFocus:'给餐厅和外卖后厨直接使用',
+    offerLane:'高频基础货特价',
+    proveEarn:'提交图片',
+    activeRange:'区间',
+    pendingOrders:'待处理订单', recentDelivered:'最近已送达',
+    filtered:'个商品',
+    repeatSaved:'若按今天价格重复下单，预计可节省',
+    ai:'AI 分析',
+    ai1:'你这个月的购物篮中，自营基础货占比更高，返利表现更好。',
+    ai2:'香米和炸油相对市场常规价格优势最明显，适合作为优先补货品类。',
+    shopNow:'去下单',
+    goOffer:'看特价',
+    compare:'参考',
+    customerSavings:'客户节省',
+    referralPrivacy:'这里只展示总数和区间，不展示被邀请客户的具体订单金额。',
+    ownBrandDetail:'自营品牌返利和节省只显示汇总结果。',
+    all:'全部', of:'共'
+  }
+};
+
+function t(k){ return (TEXT[state.lang] && TEXT[state.lang][k]) || k; }
+function currentRegion(){ return regions.find(r=>r.id===state.region); }
+function getProduct(id){ return products.find(p=>p.id===id); }
+function infoFor(p){ return p[state.lang]; }
+function money(n){ return '£' + Number(n).toFixed(1); }
+function marketPrice(p, unit){ return unit==='case' ? p.marketCasePrice : p.marketPalletPrice; }
+function ourPrice(p, unit){ return unit==='case' ? p.casePrice : p.palletPrice; }
+function moqLabel(p, unit){
+  const v = unit==='case' ? p.moqCase : p.moqPallet;
+  return v + ' ' + (unit==='case' ? t('caseOrder') : t('palletOrder'));
+}
+function productQty(id, unit=state.unit){ return state.cart[id+':'+unit] || 0; }
+function filteredProducts(){
+  const q = state.search.trim().toLowerCase();
+  return products.filter(p=>{
+    const matchCat = state.category==='all' || p.category===state.category;
+    const txt = [p.en.name,p.zh.name,p.en.short,p.zh.short,p.en.kitchen,p.zh.kitchen].join(' ').toLowerCase();
+    return matchCat && (!q || txt.includes(q));
+  });
+}
+function step(id, delta, unit=state.unit){
+  const key = id + ':' + unit;
+  const next = Math.max(0, (state.cart[key] || 0) + delta);
+  if(next===0) delete state.cart[key]; else state.cart[key]=next;
+  render();
+}
+function cartItems(){
+  return Object.entries(state.cart).map(([key,qty])=>{
+    const [productId,unit] = key.split(':');
+    const p = getProduct(productId);
+    return {
+      p, unit, qty,
+      total: ourPrice(p, unit) * qty,
+      savings: (marketPrice(p, unit) - ourPrice(p, unit)) * qty,
+      rebate: p.ownBrand ? p.rebate * qty : 0,
+      creditBack: p.creditReward * Math.min(qty,2)
+    };
+  });
+}
+function totals(){
+  const items = cartItems();
+  const subtotal = items.reduce((a,b)=>a+b.total,0);
+  const savings = items.reduce((a,b)=>a+b.savings,0);
+  const rebate = items.reduce((a,b)=>a+b.rebate,0);
+  const creditBack = items.reduce((a,b)=>a+b.creditBack,0);
+  const delivery = subtotal > 0 ? (subtotal >= 450 ? 0 : 18) : 0;
+  return {subtotal, savings, rebate, creditBack, delivery, total: subtotal + delivery};
+}
+function overallMetrics(){
+  const tt = totals();
+  return {
+    savings: metricsData.savings.total + tt.savings,
+    monthSavings: metricsData.savings.month + tt.savings,
+    orderCount: metricsData.savings.orders + cartItems().length,
+    referralPending: metricsData.referral.pending,
+    referralAvailable: metricsData.referral.available,
+    ownBrandSaved: metricsData.ownBrand.saved + tt.rebate,
+    ownBrandEarned: metricsData.ownBrand.credited + tt.creditBack
+  };
+}
+function repeatOrderTotal(){
+  return repeatTemplate.reduce((sum,l)=>{
+    const p = getProduct(l.productId);
+    return sum + ourPrice(p, l.unit) * l.qty;
+  },0);
+}
+function repeatOrderSavings(){
+  return repeatTemplate.reduce((sum,l)=>{
+    const p = getProduct(l.productId);
+    return sum + (marketPrice(p, l.unit) - ourPrice(p, l.unit)) * l.qty;
+  },0);
+}
+function repeatLastOrder(){
+  repeatTemplate.forEach(l=> state.cart[l.productId + ':' + l.unit] = l.qty);
+  state.page='orders';
+  render();
+}
+function chartSvg(values, color='#1f7a4d'){
+  const w=300,h=120,pad=10;
+  const max=Math.max(...values), min=Math.min(...values);
+  const pts = values.map((v,i)=>{
+    const x = pad + (w-pad*2) * (i/(values.length-1));
+    const y = h-pad - ((v-min)/((max-min)||1)) * (h-pad*2);
+    return [x,y];
+  });
+  const poly = pts.map(p=>p.join(',')).join(' ');
+  const area = [[pts[0][0],h-pad],...pts,[pts[pts.length-1][0],h-pad]].map(p=>p.join(',')).join(' ');
+  const circles = pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.2" fill="${color}" />`).join('');
+  const grid = [0,1,2,3].map(i=>`<line x1="${pad}" x2="${w-pad}" y1="${pad + i*(h-pad*2)/3}" y2="${pad + i*(h-pad*2)/3}" stroke="#e7efea" />`).join('');
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${color}" stop-opacity="0.18"/><stop offset="100%" stop-color="${color}" stop-opacity="0.02"/></linearGradient></defs>${grid}<polygon points="${area}" fill="url(#g1)"/><polyline points="${poly}" fill="none" stroke="${color}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>${circles}</svg>`;
+}
+function statusClass(status){
+  return status==='Delivered' ? 'delivered' : status==='Processing' ? 'processing' : 'pending';
+}
+function statusText(status){
+  if(state.lang==='en') return status;
+  if(status==='Delivered') return t('delivered');
+  if(status==='Processing') return t('processing');
+  return t('pending');
+}
+function navBtn(id, icon, label){
+  return `<button class="nav-btn ${state.page===id?'active':''}" onclick="setPage('${id}')"><div class="nav-icon">${icon}</div><div class="nav-label">${label}</div></button>`;
+}
+function setPage(p){ state.page=p; render(); }
+function setLang(l){ state.lang=l; render(); }
+function setCategory(c){ state.category=c; render(); }
+function setSearch(v){ state.search=v; if(v && state.page==='home') state.page='catalog'; render(); }
+function setUnit(u){ state.unit=u; render(); }
+function cycleRegion(){
+  const idx = regions.findIndex(r=>r.id===state.region);
+  state.region = regions[(idx+1)%regions.length].id;
+  render();
+}
+function openSheet(type, payload){
+  state.sheet = type;
+  if(type==='detail') state.detailProductId = payload;
+  if(type==='match') state.matchProductId = payload;
+  if(type==='metric') state.metricType = payload;
+  render();
+}
+function closeSheet(){ state.sheet=null; state.metricType=null; render(); }
+function submitNegotiation(){
+  state.proofAttached = state.proofAttached || !!document.getElementById('proofFile')?.files?.length;
+  closeSheet();
+  setTimeout(()=>alert(state.lang==='en' ? 'Negotiation request submitted. Our team will review it shortly.' : '议价信息已提交，我们会尽快审核。'), 60);
+}
+function placeOrder(){
+  if(!cartItems().length){
+    alert(state.lang==='en' ? 'Add some items first.' : '请先添加商品。');
+    return;
+  }
+  alert(state.lang==='en' ? 'Order submitted for review.' : '订单已提交，等待确认。');
+}
+function openHome(){ state.page='home'; state.sheet=null; render(); }
+
+function renderProductRow(p){
+  const info = infoFor(p);
+  const unit = state.unit;
+  const qty = productQty(p.id, unit);
+  return `
+    <div class="product-row">
+      <div class="product-grid">
+        <div class="product-visual" onclick="openSheet('detail','${p.id}')"><div class="product-icon">${p.emoji}</div></div>
+        <div>
+          <div class="product-head">
+            <div class="product-name" onclick="openSheet('detail','${p.id}')">${info.name}</div>
+            <div class="product-pricebox">
+              <div class="our-price">${money(ourPrice(p, unit))}</div>
+              <div class="market-mini">${t('market')} ${money(marketPrice(p, unit))}</div>
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn light" onclick="openSheet('detail','${p.id}')">${t('details')}</button>
+            <button class="btn light" onclick="openSheet('match','${p.id}')">${t('negotiate')}</button>
+            <div class="stepper">
+              <button onclick="step('${p.id}',-1,'${unit}')">−</button>
+              <div class="qty">${qty}<span class="unit">${unit==='case' ? t('caseOrder') : t('palletOrder')}</span></div>
+              <button onclick="step('${p.id}',1,'${unit}')">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function header(){
+  const r = currentRegion();
+  return `
+    <div class="header">
+      <div class="row space">
+        <div class="logo-wrap" onclick="openHome()">
+          <div class="logo"><img alt="Logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4gPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIGlkPSJMYXllcl8xIiB4PSIwcHgiIHk9IjBweCIgdmlld0JveD0iMCAwIDc3IDUyIiBzdHlsZT0iZW5hYmxlLWJhY2tncm91bmQ6bmV3IDAgMCA3NyA1MjsiIHhtbDpzcGFjZT0icHJlc2VydmUiPiA8c3R5bGUgdHlwZT0idGV4dC9jc3MiPiAuc3Qwe2ZpbGwtcnVsZTpldmVub2RkO2NsaXAtcnVsZTpldmVub2RkO2ZpbGw6I0ZGMDAwMDt9IC5zdDF7Y2xpcC1wYXRoOnVybCgjU1ZHSURfMDAwMDAwMjI1MjM3NjE1MTU2NTAxNzUyODAwMDAwMDU1NTg5NTUzMjEzMjYyMjA0MjlfKTtmaWxsLXJ1bGU6ZXZlbm9kZDtjbGlwLXJ1bGU6ZXZlbm9kZDtmaWxsOiM0QzUzOUM7fSAuc3Qye2ZpbGwtcnVsZTpldmVub2RkO2NsaXAtcnVsZTpldmVub2RkO2ZpbGw6I0ZGRkZGRjt9IC5zdDN7ZmlsbDojRkZGRkZGO30gLnN0NHtjbGlwLXBhdGg6dXJsKCNTVkdJRF8wMDAwMDEwMzI0NTk1OTMwODE4MzU1MzgyMDAwMDAxMzE2MTY1NjMxMjExOTEzODIwMF8pO2ZpbGwtcnVsZTpldmVub2RkO2NsaXAtcnVsZTpldmVub2RkO2ZpbGw6IzRDNTM5Qzt9IDwvc3R5bGU+IDxnPiA8cmVjdCB4PSItMC41OSIgeT0iLTAuNjUiIGNsYXNzPSJzdDAiIHdpZHRoPSI3OC42NSIgaGVpZ2h0PSI1Mi41MyI+PC9yZWN0PiA8Zz4gPGRlZnM+IDxyZWN0IGlkPSJTVkdJRF8wMDAwMDAwNTI1MDk3NTQ3ODk1MzE4MjM5MDAwMDAwNzEyMTczMDE3MzAxODQ0OTU4OV8iIHg9Ii0wLjU5IiB5PSItMC42NSIgd2lkdGg9Ijc4LjY1IiBoZWlnaHQ9IjUyLjUzIj48L3JlY3Q+IDwvZGVmcz4gPGNsaXBQYXRoIGlkPSJTVkdJRF8wMDAwMDAwODgyODIxNDg4ODIwNDg0ODE2MDAwMDAxMTMyMjkwODUzOTg0MTEyMjcxNV8iPiA8dXNlIHhsaW5rOmhyZWY9IiNTVkdJRF8wMDAwMDAwNTI1MDk3NTQ3ODk1MzE4MjM5MDAwMDAwNzEyMTczMDE3MzAxODQ0OTU4OV8iIHN0eWxlPSJvdmVyZmxvdzp2aXNpYmxlOyI+PC91c2U+IDwvY2xpcFBhdGg+IDxwb2x5Z29uIHN0eWxlPSJjbGlwLXBhdGg6dXJsKCNTVkdJRF8wMDAwMDAwODgyODIxNDg4ODIwNDg0ODE2MDAwMDAxMTMyMjkwODUzOTg0MTEyMjcxNV8pO2ZpbGwtcnVsZTpldmVub2RkO2NsaXAtcnVsZTpldmVub2RkO2ZpbGw6IzRDNTM5QzsiIHBvaW50cz0iIC00LjE1LDU0LjQ5IDEzLjg5LDUzLjU0IDY4LjkyLC00LjExIC05LjczLC00LjU5ICI+PC9wb2x5Z29uPiA8L2c+IDxwYXRoIGNsYXNzPSJzdDIiIGQ9Ik00My4yNywyMi4zMUw1OS4wMSw2LjE5aDE0LjY0TDU1Ljc4LDI0LjExbDEwLjIsMTAuMzFINTEuNDZsLTguMTktOC44NnY4Ljk2SDMxLjg1bC0wLjA5LTIzLjExaDExLjUxVjIyLjMxeiBNMTYuODQsMzUuNTNsLTAuMDktMjQuMTNoMTEuNTF2MjcuMjZsLTcuMTgsNy4xOEg2LjUzTDE2Ljg0LDM1LjUzeiI+PC9wYXRoPiA8cGF0aCBjbGFzcz0ic3QzIiBkPSJNNjYuNTIsNDIuMTV2LTQuMjFoMC44NXYxLjg3bDEuNzItMS44N2gxLjE0bC0xLjU5LDEuNjRsMS42NywyLjU3aC0xLjFsLTEuMTYtMS45OGwtMC42OSwwLjd2MS4yN0g2Ni41MnogTTYyLjI2LDM3Ljk0aDAuODV2Mi4yOGMwLDAuMzYsMC4wMSwwLjYsMC4wMywwLjdjMC4wNCwwLjE3LDAuMTIsMC4zMSwwLjI2LDAuNDJjMC4xNCwwLjEsMC4zMiwwLjE2LDAuNTYsMC4xNiBjMC4yNCwwLDAuNDItMC4wNSwwLjU0LTAuMTVjMC4xMi0wLjEsMC4xOS0wLjIyLDAuMjItMC4zNmMwLjAyLTAuMTQsMC4wNC0wLjM4LDAuMDQtMC43MnYtMi4zM2gwLjg1djIuMjEgYzAsMC41MS0wLjAyLDAuODYtMC4wNywxLjA3Yy0wLjA1LDAuMjEtMC4xMywwLjM5LTAuMjUsMC41M2MtMC4xMiwwLjE0LTAuMjksMC4yNi0wLjQ5LDAuMzRjLTAuMjEsMC4wOS0wLjQ4LDAuMTMtMC44MSwwLjEzIGMtMC40LDAtMC43MS0wLjA1LTAuOTEtMC4xNGMtMC4yMS0wLjA5LTAuMzctMC4yMS0wLjQ5LTAuMzZjLTAuMTItMC4xNS0wLjItMC4zLTAuMjQtMC40N2MtMC4wNi0wLjI0LTAuMDgtMC42LTAuMDgtMS4wN1YzNy45NHogTTU2LjQ4LDQwLjc5bDAuODMtMC4wOGMwLjA1LDAuMjgsMC4xNSwwLjQ4LDAuMywwLjYxYzAuMTUsMC4xMywwLjM2LDAuMiwwLjYxLDAuMmMwLjI3LDAsMC40OC0wLjA2LDAuNjItMC4xNyBjMC4xNC0wLjEyLDAuMjEtMC4yNSwwLjIxLTAuNDFjMC0wLjEtMC4wMy0wLjE4LTAuMDktMC4yNWMtMC4wNi0wLjA3LTAuMTYtMC4xMy0wLjMtMC4xOGMtMC4xLTAuMDQtMC4zMi0wLjEtMC42OC0wLjE4IGMtMC40NS0wLjExLTAuNzctMC4yNS0wLjk2LTAuNDJjLTAuMjYtMC4yMy0wLjM5LTAuNTItMC4zOS0wLjg1YzAtMC4yMSwwLjA2LTAuNDIsMC4xOC0wLjZjMC4xMi0wLjE5LDAuMy0wLjMzLDAuNTItMC40MyBjMC4yMy0wLjEsMC41LTAuMTUsMC44My0wLjE1YzAuNTMsMCwwLjkyLDAuMTIsMS4xOSwwLjM1YzAuMjcsMC4yMywwLjQxLDAuNTUsMC40MiwwLjk0bC0wLjg1LDAuMDMgYy0wLjA0LTAuMjItMC4xMS0wLjM3LTAuMjMtMC40N2MtMC4xMi0wLjEtMC4zLTAuMTQtMC41My0wLjE0Yy0wLjI1LDAtMC40NCwwLjA1LTAuNTgsMC4xNWMtMC4wOSwwLjA3LTAuMTMsMC4xNS0wLjEzLDAuMjYgYzAsMC4xLDAuMDQsMC4xOSwwLjEzLDAuMjZjMC4xMSwwLjA5LDAuMzcsMC4xOSwwLjc4LDAuMjhjMC40MSwwLjEsMC43MiwwLjIsMC45MSwwLjNjMC4yLDAuMSwwLjM1LDAuMjUsMC40NiwwLjQzIGMwLjExLDAuMTgsMC4xNywwLjQsMC4xNywwLjY3YzAsMC4yNC0wLjA3LDAuNDctMC4yLDAuNjhjLTAuMTMsMC4yMS0wLjMyLDAuMzctMC41NywwLjQ3Yy0wLjI1LDAuMS0wLjU1LDAuMTUtMC45MiwwLjE1IGMtMC41MywwLTAuOTQtMC4xMi0xLjIzLTAuMzdDNTYuNyw0MS42Miw1Ni41Myw0MS4yNiw1Ni40OCw0MC43OXogTTUzLjMsMzguNjV2Mi43OWgwLjYzYzAuMjQsMCwwLjQxLTAuMDEsMC41MS0wLjA0IGMwLjE0LTAuMDMsMC4yNS0wLjA5LDAuMzQtMC4xOGMwLjA5LTAuMDgsMC4xNi0wLjIyLDAuMjItMC40MWMwLjA2LTAuMTksMC4wOS0wLjQ1LDAuMDktMC43N2MwLTAuMzMtMC4wMy0wLjU3LTAuMDktMC43NSBjLTAuMDYtMC4xNy0wLjE0LTAuMzEtMC4yNC0wLjQxYy0wLjEtMC4xLTAuMjMtMC4xNi0wLjM5LTAuMmMtMC4xMi0wLjAzLTAuMzUtMC4wNC0wLjctMC4wNEg1My4zeiBNNTIuNDUsMzcuOTRINTQgYzAuMzUsMCwwLjYyLDAuMDMsMC44LDAuMDhjMC4yNSwwLjA3LDAuNDYsMC4yLDAuNjMsMC4zOWMwLjE4LDAuMTksMC4zMSwwLjQxLDAuNCwwLjY4YzAuMDksMC4yNywwLjE0LDAuNiwwLjE0LDEgYzAsMC4zNS0wLjA0LDAuNjUtMC4xMywwLjljLTAuMSwwLjMxLTAuMjYsMC41NS0wLjQ1LDAuNzRjLTAuMTUsMC4xNC0wLjM1LDAuMjYtMC42LDAuMzRjLTAuMTksMC4wNi0wLjQ0LDAuMDktMC43NSwwLjA5aC0xLjYgVjM3Ljk0eiBNNDguNTgsNDAuMDVjMCwwLjQ4LDAuMTEsMC44NCwwLjMzLDEuMDljMC4yMiwwLjI1LDAuNSwwLjM3LDAuODQsMC4zN2MwLjM0LDAsMC42Mi0wLjEyLDAuODQtMC4zNyBjMC4yMi0wLjI1LDAuMzMtMC42MSwwLjMzLTEuMWMwLTAuNDgtMC4xMS0wLjg0LTAuMzItMS4wOGMtMC4yMS0wLjI0LTAuNDktMC4zNi0wLjg1LTAuMzZjLTAuMzUsMC0wLjYzLDAuMTItMC44NSwwLjM2IEM0OC42OCwzOS4yLDQ4LjU4LDM5LjU2LDQ4LjU4LDQwLjA1eiBNNDcuNyw0MC4wN2MwLTAuNDMsMC4wNi0wLjc5LDAuMTktMS4wOGMwLjEtMC4yMSwwLjIzLTAuNDEsMC4zOS0wLjU4IGMwLjE3LTAuMTcsMC4zNS0wLjMsMC41NC0wLjM4YzAuMjYtMC4xMSwwLjU3LTAuMTcsMC45MS0wLjE3YzAuNjIsMCwxLjEyLDAuMTksMS40OSwwLjU4YzAuMzcsMC4zOSwwLjU2LDAuOTIsMC41NiwxLjYxIGMwLDAuNjgtMC4xOSwxLjIxLTAuNTUsMS42Yy0wLjM3LDAuMzktMC44NiwwLjU4LTEuNDgsMC41OGMtMC42MywwLTEuMTMtMC4xOS0xLjUtMC41N0M0Ny44OCw0MS4yNyw0Ny43LDQwLjc1LDQ3LjcsNDAuMDd6IE00NCw0MC4wNWMwLDAuNDgsMC4xMSwwLjg0LDAuMzMsMS4wOWMwLjIyLDAuMjUsMC41LDAuMzcsMC44NCwwLjM3YzAuMzQsMCwwLjYyLTAuMTIsMC44NC0wLjM3YzAuMjItMC4yNSwwLjMzLTAuNjEsMC4zMy0xLjEgYzAtMC40OC0wLjExLTAuODQtMC4zMi0xLjA4Yy0wLjIxLTAuMjQtMC40OS0wLjM2LTAuODUtMC4zNmMtMC4zNSwwLTAuNjMsMC4xMi0wLjg1LDAuMzZDNDQuMTEsMzkuMiw0NCwzOS41Niw0NCw0MC4wNXogTTQzLjEyLDQwLjA3YzAtMC40MywwLjA2LTAuNzksMC4xOS0xLjA4YzAuMS0wLjIxLDAuMjMtMC40MSwwLjM5LTAuNThjMC4xNy0wLjE3LDAuMzUtMC4zLDAuNTQtMC4zOCBjMC4yNi0wLjExLDAuNTctMC4xNywwLjkxLTAuMTdjMC42MiwwLDEuMTIsMC4xOSwxLjQ5LDAuNThjMC4zNywwLjM5LDAuNTYsMC45MiwwLjU2LDEuNjFjMCwwLjY4LTAuMTksMS4yMS0wLjU1LDEuNiBjLTAuMzcsMC4zOS0wLjg2LDAuNTgtMS40OCwwLjU4Yy0wLjYzLDAtMS4xMy0wLjE5LTEuNS0wLjU3QzQzLjMxLDQxLjI3LDQzLjEyLDQwLjc1LDQzLjEyLDQwLjA3eiBNMzkuNzEsNDIuMTV2LTQuMjFoMi44OXYwLjcxIGgtMi4wNHYxaDEuNzZ2MC43MWgtMS43NnYxLjc5SDM5LjcxeiBNMzMuODQsNDIuMTV2LTQuMjFoMC44NXYxLjg3bDEuNzItMS44N2gxLjE0bC0xLjU5LDEuNjRsMS42NywyLjU3aC0xLjFsLTEuMTYtMS45OCBsLTAuNjksMC43djEuMjdIMzMuODR6IE0zMi4wNiwzNy45NGgwLjg1djIuNjdjMCwwLjM1LTAuMDMsMC42Mi0wLjA5LDAuODFjLTAuMDgsMC4yNS0wLjIzLDAuNDQtMC40NSwwLjU5IGMtMC4yMiwwLjE1LTAuNSwwLjIyLTAuODYsMC4yMmMtMC40MiwwLTAuNzQtMC4xMi0wLjk2LTAuMzVjLTAuMjItMC4yMy0wLjM0LTAuNTctMC4zNC0xLjAybDAuODEtMC4wOSBjMC4wMSwwLjI0LDAuMDQsMC40MSwwLjEsMC41MWMwLjA5LDAuMTUsMC4yMywwLjIzLDAuNDIsMC4yM2MwLjE5LDAsMC4zMi0wLjA1LDAuNC0wLjE2YzAuMDgtMC4xMSwwLjEyLTAuMzMsMC4xMi0wLjY3VjM3Ljk0eiI+PC9wYXRoPiA8L2c+IDwvc3ZnPiA=" /></div>
+          <div>
+            <div class="brand-title">Asterra Supply</div>
+            <div class="brand-sub">${t('sub')}</div>
+          </div>
+        </div>
+        <div class="row">
+          <button class="icon-btn small" onclick="setPage('orders')">🛒</button>
+          <div class="lang-toggle">
+            <button class="${state.lang==='en'?'active':''}" onclick="setLang('en')">EN</button>
+            <button class="${state.lang==='zh'?'active':''}" onclick="setLang('zh')">中</button>
+          </div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="search"><span>🔎</span><input value="${state.search.replace(/"/g,'&quot;')}" oninput="setSearch(this.value)" placeholder="${t('search')}"></div>
+        <button class="icon-btn" onclick="setPage('catalog')">☰</button>
+      </div>
+      <div class="pill-group">
+        <button class="pill green" onclick="cycleRegion()">📍 ${r[state.lang==='en'?'en':'zh']}</button>
+        <div class="pill">🚚 ${r[state.lang==='en'?'dayEn':'dayZh']}</div>
+      </div>
+    </div>
+  `;
+}
+
+function homeView(){
+  const linePreview = repeatTemplate.slice(0,4).map(l=>{
+    const p=getProduct(l.productId); const info=infoFor(p);
+    return `<div class="repeat-line"><div class="n">${info.name}</div><div class="m">${l.qty} × ${l.unit==='case'?t('caseOrder'):t('palletOrder')}</div></div>`;
+  }).join('');
+  return `
+    <div class="repeat-card">
+      <div class="repeat-head">
+        <div>
+          <div class="repeat-title">${t('repeatTitle')}</div>
+        </div>
+        <div class="repeat-meta">
+          <div class="k">${t('repeat')}</div>
+          <div class="v">${money(repeatOrderTotal())}</div>
+        </div>
+      </div>
+      <div class="repeat-items">${linePreview}</div>
+      <div class="repeat-actions">
+        <button class="hero-btn secondary" onclick="setPage('orders')">${t('viewLast')}</button>
+        <button class="hero-btn primary" onclick="repeatLastOrder()">${t('addLast')}</button>
+      </div>
+    </div>
+
+    <div class="offer-hero" onclick="setPage('offers')">
+      <div class="offer-hero-top">
+        <div>
+          <h2>${t('offerTitle')}</h2>
+          <div class="offer-badges">
+            <span class="pill gold">🏷️ ${t('offerBadge')}</span>
+            <span class="pill">📦 ${t('limited')}</span>
+            <span class="pill green">${t('ownBrandPromo')}</span>
+          </div>
+        </div>
+        <div class="offer-visual">🏷️</div>
+      </div>
+    </div>
+
+    <div class="spotlight" onclick="setPage('catalog')">
+      <div class="section-title"><h3>${t('categories')}</h3><span>${t('shopNow')}</span></div>
+      <div class="pill-group">
+        ${categories.filter(c=>c.id!=='all').slice(0,7).map(c=>`<button class="pill" onclick="event.stopPropagation(); setCategory('${c.id}'); setPage('catalog')">${c.emoji} ${state.lang==='en'?c.en:c.zh}</button>`).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function catalogView(){
+  const list = filteredProducts();
+  return `
+    <div class="section-title"><h3>${t('allProducts')}</h3><span>${list.length} ${t('filtered')}</span></div>
+    <div class="pill-group" style="margin-top:0">
+      <button class="pill ${state.unit==='case'?'green':''}" onclick="setUnit('case')">${t('caseOrder')}</button>
+      <button class="pill ${state.unit==='pallet'?'green':''}" onclick="setUnit('pallet')">${t('palletOrder')}</button>
+    </div>
+    <div class="catalog-layout">
+      <div class="category-rail">
+        ${categories.map(c=>`<button class="rail-btn ${state.category===c.id?'active':''}" onclick="setCategory('${c.id}')"><span class="rail-emoji">${c.emoji}</span><span class="rail-label">${state.lang==='en'?c.en:c.zh}</span></button>`).join('')}
+      </div>
+      <div class="list">
+        ${list.map(renderProductRow).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function offersView(){
+  const offerItems = products.filter(p=>p.offer);
+  return `
+    <div class="offer-hero">
+      <div class="offer-hero-top">
+        <div>
+          <h2>${t('offerTitle')}</h2>
+          <div class="offer-badges">
+            <span class="pill gold">🔥 ${t('offerBadge')}</span>
+            <span class="pill">📍 ${currentRegion()[state.lang==='en'?'en':'zh']}</span>
+            <span class="pill green">${t('ownBrandPromo')}</span>
+          </div>
+        </div>
+        <div class="offer-visual">🔥</div>
+      </div>
+    </div>
+    <div class="list">${offerItems.map(renderProductRow).join('')}</div>
+  `;
+}
+
+function ordersView(){
+  const items = cartItems();
+  const total = totals();
+  const filteredOrders = orderHistory.filter(o=>{
+    if(state.orderFilter==='open') return o.status!=='Delivered';
+    if(state.orderFilter==='delivered') return o.status==='Delivered';
+    return true;
+  });
+  return `
+    <div class="order-card">
+      <div class="section-title"><h3>${t('currentOrder')}</h3><span>${items.length} ${t('all')}</span></div>
+      ${items.length ? `
+        <div class="order-list">
+          ${items.map(({p,unit,qty,total:sTotal})=>{
+            const info = infoFor(p);
+            return `<div class="order-line">
+              <div class="order-thumb">${p.emoji}</div>
+              <div>
+                <div class="order-name">${info.name}</div>
+                <div class="order-sub">${qty} × ${unit==='case'?t('caseOrder'):t('palletOrder')} · ${money(ourPrice(p,unit))}</div>
+              </div>
+              <div>
+                <div class="order-name">${money(sTotal)}</div>
+                <div class="stepper" style="margin-top:8px;min-width:112px">
+                  <button onclick="step('${p.id}',-1,'${unit}')">−</button>
+                  <div class="qty">${qty}<span class="unit">${unit==='case'?t('caseOrder'):t('palletOrder')}</span></div>
+                  <button onclick="step('${p.id}',1,'${unit}')">+</button>
+                </div>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>` : `<div class="empty">${t('empty')}</div>`}
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-row"><span>${t('subtotal')}</span><span>${money(total.subtotal)}</span></div>
+      <div class="summary-row"><span>${t('delivery')}</span><span>${total.delivery ? money(total.delivery) : 'Free'}</span></div>
+      <div class="summary-row"><span>${t('credit')}</span><span>${total.creditBack}</span></div>
+      <div class="divider"></div>
+      <div class="summary-row"><strong>${t('total')}</strong><strong>${money(total.total)}</strong></div>
+      <button class="btn green" style="width:100%;margin-top:12px" onclick="placeOrder()">${t('place')}</button>
+    </div>
+
+    <div class="analytics-card">
+      <div class="section-title"><h3>${t('priceTrend')}</h3><span>${t('ai')}</span></div>
+      <div class="chart">${chartSvg([12,16,18,21,23,25,27,29,30,32], '#d8a44c')}</div>
+      <div class="insight"><b>${t('ai')}:</b> ${t('ai1')}<br>${t('ai2')}</div>
+    </div>
+
+    <div class="section-title"><h3>${t('openOrders')}</h3><span>${filteredOrders.length} ${t('all')}</span></div>
+    <div class="tabs">
+      <button class="tab ${state.orderFilter==='open'?'active':''}" onclick="state.orderFilter='open'; render()">${t('pendingOrders')}</button>
+      <button class="tab ${state.orderFilter==='all'?'active':''}" onclick="state.orderFilter='all'; render()">${t('overview')}</button>
+      <button class="tab ${state.orderFilter==='delivered'?'active':''}" onclick="state.orderFilter='delivered'; render()">${t('recentDelivered')}</button>
+    </div>
+    <div class="order-card">
+      <div class="order-list">
+        ${filteredOrders.map(o=>{
+          const p=getProduct(o.productId); const info=infoFor(p);
+          return `<div class="order-line">
+            <div class="order-thumb">${p.emoji}</div>
+            <div>
+              <div class="order-name">${info.name}</div>
+              <div class="order-sub">${o.id} · ${o.date} · ${o.qty} × ${o.unit==='case'?t('caseOrder'):t('palletOrder')}</div>
+            </div>
+            <div style="text-align:right">
+              <div class="status ${statusClass(o.status)}">${statusText(o.status)}</div>
+              <div class="order-sub" style="margin-top:8px">${money(o.total)}</div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function myView(){
+  const om = overallMetrics();
+  return `
+    <div class="metric-stack">
+      <div class="metric-card-lg" onclick="openSheet('metric','savings')">
+        <div class="label">${t('savingsCard')}</div>
+        <div class="value">${money(om.savings)}</div>
+        <div class="metric-mini-grid">
+          <div class="mini-kpi"><div class="k">${t('savingsMonth')}</div><div class="v">${money(om.monthSavings)}</div></div>
+          <div class="mini-kpi"><div class="k">${t('orderCount')}</div><div class="v">${om.orderCount}</div></div>
+          <div class="mini-kpi"><div class="k">${t('credit')}</div><div class="v">${om.referralAvailable}</div></div>
+        </div>
+      </div>
+
+      <div class="metric-card" onclick="openSheet('metric','referral')">
+        <div class="label">${t('referralCard')}</div>
+        <div class="value">${money(metricsData.referral.available)}</div>
+        <div class="metric-mini-grid">
+          <div class="mini-kpi"><div class="k">${t('invited')}</div><div class="v">${metricsData.referral.invited}</div></div>
+          <div class="mini-kpi"><div class="k">${t('active')}</div><div class="v">${metricsData.referral.active}</div></div>
+          <div class="mini-kpi"><div class="k">${t('pendingReward')}</div><div class="v">${money(metricsData.referral.pending)}</div></div>
+        </div>
+      </div>
+
+      <div class="metric-card" onclick="openSheet('metric','ownBrand')">
+        <div class="label">${t('ownBrandCard')}</div>
+        <div class="value">${money(om.ownBrandSaved)}</div>
+        <div class="metric-mini-grid">
+          <div class="mini-kpi"><div class="k">${t('earned')}</div><div class="v">${money(om.ownBrandEarned)}</div></div>
+          <div class="mini-kpi"><div class="k">${t('ownBrandShare')}</div><div class="v">${metricsData.ownBrand.share}</div></div>
+          <div class="mini-kpi"><div class="k">${t('availableCredit')}</div><div class="v">${metricsData.referral.available}</div></div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function detailSheet(){
+  const p = getProduct(state.detailProductId); if(!p) return '';
+  const info = infoFor(p); const unit = state.unit; const qty = productQty(p.id, unit);
+  return `
+    <div class="sheet-backdrop show" onclick="closeSheet()">
+      <div class="sheet" onclick="event.stopPropagation()">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <div>
+            <div class="sheet-title">${info.name}</div>
+            <div class="sheet-sub">${info.short}</div>
+            <div class="info-strip">
+              ${p.offer ? `<span class="tag gold">${t('offer')}</span>` : ``}
+              ${p.ownBrand ? `<span class="tag green">${t('ownBrandPromo')}</span>` : ``}
+              <span class="tag">${currentRegion()[state.lang==='en'?'dayEn':'dayZh']}</span>
+            </div>
+          </div>
+          <button class="icon-btn small" onclick="closeSheet()">✕</button>
+        </div>
+        <div class="product-visual" style="width:100%;height:148px"><div class="product-icon" style="font-size:68px">${p.emoji}</div></div>
+        <div class="two-col" style="margin-top:14px">
+          <div class="order-card" style="padding:14px">
+            <div class="label">${t('our')}</div>
+            <div class="value" style="font-size:28px;font-weight:900">${money(ourPrice(p,unit))}</div>
+            <div class="meta" style="color:var(--muted);font-size:12px">${unit==='case'?t('caseOrder'):t('palletOrder')}</div>
+          </div>
+          <div class="order-card" style="padding:14px">
+            <div class="label">${t('market')}</div>
+            <div class="value" style="font-size:28px;font-weight:900">${money(marketPrice(p,unit))}</div>
+            <div class="meta" style="color:var(--muted);font-size:12px">${t('compareWith')}</div>
+          </div>
+        </div>
+        <div class="pill-group">
+          <button class="pill ${state.unit==='case'?'green':''}" onclick="setUnit('case')">${t('caseOrder')}</button>
+          <button class="pill ${state.unit==='pallet'?'green':''}" onclick="setUnit('pallet')">${t('palletOrder')}</button>
+          <span class="pill">${t('moq')}: ${moqLabel(p,unit)}</span>
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label class="label">${t('pack')}</label>
+            <div class="notice" style="margin-top:0">${info.pack}<br>${info.pallet}</div>
+          </div>
+          <div class="field">
+            <label class="label">${t('kitchenUse')}</label>
+            <div class="notice" style="margin-top:0">${info.kitchen}</div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="label">${t('priceTrend')}</label>
+          <div class="chart">${chartSvg(p.trend)}</div>
+        </div>
+        <div class="action-row" style="grid-template-columns:1fr 1fr auto">
+          <button class="btn light" onclick="openSheet('match','${p.id}')">${t('negotiate')}</button>
+          <button class="btn light" onclick="closeSheet(); setPage('offers')">${t('offer')}</button>
+          <div class="stepper">
+            <button onclick="step('${p.id}',-1,'${unit}')">−</button>
+            <div class="qty">${qty}<span class="unit">${unit==='case'?t('caseOrder'):t('palletOrder')}</span></div>
+            <button onclick="step('${p.id}',1,'${unit}')">+</button>
+          </div>
+        </div>
+        <div class="footer-space"></div>
+      </div>
+    </div>
+  `;
+}
+
+function negotiationSheet(){
+  const p = getProduct(state.matchProductId); if(!p) return '';
+  const info = infoFor(p);
+  return `
+    <div class="sheet-backdrop show" onclick="closeSheet()">
+      <div class="sheet" onclick="event.stopPropagation()">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <div>
+            <div class="sheet-title">${t('negotiateTitle')}</div>
+            <div class="sheet-sub">${info.name}<br>${t('negotiateCopy')}</div>
+          </div>
+          <button class="icon-btn small" onclick="closeSheet()">✕</button>
+        </div>
+        <div class="notice">+${p.creditReward} ${t('credit')}</div>
+        <div class="field">
+          <label class="label">${t('supplier')}</label>
+          <select class="select" onchange="state.competitor=this.value">
+            ${competitors.map(c=>`<option value="${c.en}" ${state.competitor===c.en?'selected':''}>${state.lang==='en'?c.en:c.zh}</option>`).join('')}
+          </select>
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label class="label">${t('supplierPrice')}</label>
+            <input class="input" value="${state.competitorPrice}" oninput="state.competitorPrice=this.value" placeholder="£ 19.9">
+          </div>
+          <div class="field">
+            <label class="label">${t('unit')}</label>
+            <select class="select" onchange="state.competitorUnit=this.value">
+              <option value="case" ${state.competitorUnit==='case'?'selected':''}>${t('caseOrder')}</option>
+              <option value="pallet" ${state.competitorUnit==='pallet'?'selected':''}>${t('palletOrder')}</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label class="label">${t('upload')}</label>
+          <label class="upload">
+            <input id="proofFile" type="file" accept="image/*" style="display:none" onchange="state.proofAttached=!!this.files.length; render()">
+            <div>${t('uploadHelp')}<small>${t('creditHelp')}</small></div>
+          </label>
+        </div>
+        <div class="field">
+          <label class="label">${t('note')}</label>
+          <textarea class="textarea" oninput="state.matchNote=this.value" placeholder="${state.lang==='en' ? 'Shop name, shelf price, invoice note…' : '可填写门店名、价签说明、发票备注…'}">${state.matchNote}</textarea>
+        </div>
+        <div class="two-col" style="margin-top:16px">
+          <button class="btn light" onclick="closeSheet()">${t('cancel')}</button>
+          <button class="btn green" onclick="submitNegotiation()">${t('submit')}</button>
+        </div>
+        <div class="footer-space"></div>
+      </div>
+    </div>
+  `;
+}
+
+function metricSheet(){
+  if(!state.metricType) return '';
+  let title='', sub='', chart1='', chart2='', stats='';
+  if(state.metricType==='savings'){
+    title=t('savingsCard');
+    sub=t('customerSavings');
+    chart1=chartSvg(metricsData.savings.trend, '#d8a44c');
+    stats=`<div class="info-strip">
+      <span class="tag gold">${t('savingsMonth')}: ${money(metricsData.savings.month)}</span>
+      <span class="tag green">${t('orderCount')}: ${metricsData.savings.orders}</span>
+      <span class="tag">${t('availableCredit')}: ${metricsData.referral.available}</span>
+    </div>`;
+  }
+  if(state.metricType==='referral'){
+    title=t('referralCard');
+    sub=t('referralPrivacy');
+    chart1=chartSvg(metricsData.referral.trend, '#1f7a4d');
+    chart2=chartSvg(metricsData.referral.rewardTrend, '#d8a44c');
+    stats=`<div class="info-strip">
+      <span class="tag green">${t('invited')}: ${metricsData.referral.invited}</span>
+      <span class="tag green">${t('active')}: ${metricsData.referral.active}</span>
+      <span class="tag">${t('inactive')}: ${metricsData.referral.inactive}</span>
+      <span class="tag">${t('expired')}: ${metricsData.referral.expired}</span>
+    </div>
+    <div class="notice">${t('referralRange')}: ${metricsData.referral.range}<br>${t('pendingReward')}: ${money(metricsData.referral.pending)} · ${t('availableCredit')}: ${money(metricsData.referral.available)}</div>`;
+  }
+  if(state.metricType==='ownBrand'){
+    title=t('ownBrandCard');
+    sub=t('ownBrandDetail');
+    chart1=chartSvg(metricsData.ownBrand.trend, '#1f7a4d');
+    chart2=chartSvg(metricsData.ownBrand.earnedTrend, '#d8a44c');
+    stats=`<div class="info-strip">
+      <span class="tag green">${t('ownBrandShare')}: ${metricsData.ownBrand.share}</span>
+      <span class="tag gold">${t('earned')}: ${money(metricsData.ownBrand.credited)}</span>
+      <span class="tag">${t('savingsCard')}: ${money(metricsData.ownBrand.saved)}</span>
+    </div>`;
+  }
+  return `
+    <div class="sheet-backdrop show" onclick="closeSheet()">
+      <div class="sheet" onclick="event.stopPropagation()">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <div>
+            <div class="sheet-title">${title}</div>
+            <div class="sheet-sub">${sub}</div>
+          </div>
+          <button class="icon-btn small" onclick="closeSheet()">✕</button>
+        </div>
+        ${stats}
+        <div class="field">
+          <label class="label">${t('priceTrend')}</label>
+          <div class="chart">${chart1}</div>
+        </div>
+        ${chart2 ? `<div class="field"><label class="label">${t('overview')}</label><div class="chart">${chart2}</div></div>` : ``}
+        <div class="insight"><b>${t('ai')}:</b> ${state.metricType==='referral' ? t('referralPrivacy') : state.metricType==='ownBrand' ? t('ownBrandDetail') : t('ai1')}</div>
+        <div class="footer-space"></div>
+      </div>
+    </div>
+  `;
+}
+
+function render(){
+  document.documentElement.lang = state.lang;
+  const views = {
+    home: homeView(),
+    catalog: catalogView(),
+    offers: offersView(),
+    orders: ordersView(),
+    my: myView()
+  };
+  document.getElementById('app').innerHTML = `
+    <div class="phone">
+      <div class="screen">
+        ${header()}
+        <div class="content">${views[state.page]}</div>
+        <div class="bottom-nav">
+          ${navBtn('home','⌂',t('home'))}
+          ${navBtn('catalog','▦',t('catalog'))}
+          <button class="nav-center" onclick="setPage('orders')">🛒</button>
+          ${navBtn('offers','✦',t('offers'))}
+          ${navBtn('my','◔',t('my'))}
+        </div>
+        ${state.sheet==='detail' ? detailSheet() : ''}
+        ${state.sheet==='match' ? negotiationSheet() : ''}
+        ${state.sheet==='metric' ? metricSheet() : ''}
+      </div>
+    </div>
+  `;
+}
+
+window.setPage=setPage;
+window.setLang=setLang;
+window.setCategory=setCategory;
+window.setSearch=setSearch;
+window.setUnit=setUnit;
+window.cycleRegion=cycleRegion;
+window.openSheet=openSheet;
+window.closeSheet=closeSheet;
+window.step=step;
+window.placeOrder=placeOrder;
+window.submitNegotiation=submitNegotiation;
+window.repeatLastOrder=repeatLastOrder;
+window.openHome=openHome;
+
+repeatTemplate.forEach(l => state.cart[l.productId + ':' + l.unit] = l.qty);
+render();
+</script>
+</body>
+</html>
